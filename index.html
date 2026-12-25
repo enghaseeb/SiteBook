@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Site Book</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14423a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+<style>
+:root{--bg:#f2f1ec;--card:#fff;--ink:#1c2422;--mut:#66706c;--line:#e1e0d8;--acc:#0f6b5c;--accink:#fff;--hd:#14423a;--red:#c2410c;--ok:#15803d}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1d2522;--ink:#e8ece9;--mut:#93a09a;--line:#2d3833;--acc:#3fb89f;--accink:#06201a;--hd:#0f2a25;--red:#fb923c;--ok:#4ade80}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,"Segoe UI",system-ui,sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;z-index:9;background:var(--hd);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;justify-content:space-between;align-items:center}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(135deg,#f0b400 0 10px,#1c2422 10px 20px)}
+header h1{margin:0;font-size:20px}header small{opacity:.85}
+.hb{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font:700 20px inherit}
+main{max-width:640px;margin:0 auto;padding:22px 14px}
+h2{margin:0 0 12px;font-size:19px}h3{margin:0 0 4px;font-size:16px}p{margin:6px 0}small,.mut{color:var(--mut)}
+.card,.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.hero{background:var(--hd);color:#fff;border:0}.hero small{color:#fff;opacity:.85}.hero>b{display:block;font-size:34px;margin:2px 0 12px}.hero .neg{color:#fdba74}
+.hs{display:flex;gap:8px}.hs span{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:8px;font-size:12px}.hs b{font-size:14px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ch>b{white-space:nowrap}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.bar b{display:block;font-size:22px}
+.btn,.btn2,.sq{border:0;border-radius:10px;min-height:44px;padding:10px 16px;font:inherit;font-weight:600;background:var(--acc);color:var(--accink)}
+.btn2{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}.danger{background:var(--red);color:#fff}
+.sq{width:48px;padding:0;font-size:22px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;padding:10px 8px;min-height:44px}.red{color:var(--red)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.note{font-size:14px;color:var(--ok);margin:8px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--bg);border-radius:20px;padding:5px 11px;font-size:14px}
+.chip.p{background:#dcfce7;color:#14532d}.chip.a{background:#fee2e2;color:#7f1d1d}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:12px}
+input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.dn{display:flex;gap:8px;margin-bottom:12px}.dn input{margin:0;text-align:center;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.two label{margin:0}
+.seg{display:flex;gap:6px;margin-top:10px}.seg button{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600}
+.seg .on{color:#fff;border-color:transparent}.seg .P{background:#16a34a}.seg .A{background:#dc2626}
+.empty{text-align:center;padding:36px 16px;color:var(--mut)}.empty b{color:var(--ink);font-size:17px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}.row:first-of-type{border:0}
+.tb{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}.tt td{font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}.ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:88%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h4{margin:14px 0 2px}.sheet p{font-size:15px}
+.wl{max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px 10px;margin:10px 0}
+.ck{display:flex;gap:10px;align-items:center;margin:0;padding:9px 0;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;margin:0}
+.calc{background:var(--bg);border-radius:10px;padding:12px;font-size:17px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0 7px;font:inherit;font-size:11px;min-height:58px}nav button i{display:block;font-style:normal;font-size:22px}nav .on{color:var(--acc);font-weight:700}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1c2422;color:#fff;padding:11px 18px;border-radius:24px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}#toast.show{opacity:1}
+.warn{background:#fef3c7;color:#78350f;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+    .cs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}.cs button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;text-align:left}.cs .on{border-color:var(--acc);background:var(--acc);color:var(--accink)}
+#lk{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}#lk[hidden]{display:none}
+#pd2{display:none}body.pp>*:not(#pd2){display:none!important}body.pp #pd2{display:block;color:#000;background:#fff;padding:16px;font:14px/1.4 sans-serif}#pd2 table{width:100%;border-collapse:collapse;margin-top:12px}#pd2 th,#pd2 td{border:1px solid #999;padding:6px;text-align:right}#pd2 th:first-child,#pd2 td:first-child{text-align:left}.sig{display:flex;justify-content:space-between;margin-top:56px}.sig span{border-top:1px solid #000;padding-top:4px;width:40%;text-align:center}
+@media print{header,nav,.acts,.dn,#toast,.hb{display:none!important}body{background:#fff;padding:0}.card,.hero{background:#fff!important;color:#000!important;border:1px solid #999;break-inside:avoid}.hero small,.hs span{color:#000!important}}
+</style></head><body>
+<header><div><h1 id="ttl">Site Book</h1><small id="dt"></small></div><button class="hb" onclick="help()" aria-label="Help">?</button></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="ov" id="ov" hidden><div class="sheet" id="sh"></div></div>
+<div id="toast"></div>
+<div id="lk" hidden><h2>🔒 Site Book is locked</h2><input id="lp" type="password" inputmode="numeric" maxlength="8" placeholder="PIN" style="max-width:240px;text-align:center" onkeydown="if(event.key==='Enter')unlock()"><button class="btn" onclick="unlock()">Unlock</button></div>
+<script>
+const $=s=>document.querySelector(s),KEY='sitebook-v2';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const addD=(d,n)=>{const x=new Date(d+'T00:00');x.setDate(x.getDate()+n);return iso(x)};
+const mon=d=>{const x=new Date(d+'T00:00');return addD(d,-((x.getDay()+6)%7))};
+const fd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const sd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const wd=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{weekday:'short'});
+const mname=()=>new Date(mo+'-01T00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const r2=n=>Math.round(n*100)/100;
+const money=n=>'Rs '+r2(n).toLocaleString('en-PK',{maximumFractionDigits:2});
+const sum=a=>a.reduce((t,x)=>t+(+x.amt||0),0);
+const blank=()=>({v:2,funds:[],exps:[],workers:[],att:{},pays:[],adj:[],trash:[],log:[],bud:{},est:[],pin:'',std:8,ts:0});
+let qs='',hid=0,ti=0;
+const lg=a=>{S.log.unshift({t:Date.now(),a});S.log.length=Math.min(S.log.length,300)};
+const tr=(k,x)=>{S.trash.unshift({k,x,t:Date.now()});S.trash.length=Math.min(S.trash.length,200)};
+const adjOf=(id,m)=>S.adj.filter(x=>x.wid===id&&(!m||x.date.startsWith(m))).reduce((t,x)=>t+(x.k==='b'?1:-1)*x.amt,0);
+const fundUsed=id=>sum(S.exps.filter(x=>x.fid===id))+sum(S.pays.filter(p=>p.fundId===id));
+const fq=a=>qs?a.filter(x=>JSON.stringify([x.name,x.note,x.cat]).toLowerCase().includes(qs.toLowerCase())):a;
+const sbox=()=>`<input type="search" placeholder="Search" value="${esc(qs)}" onchange="qs=this.value;render()" style="margin:0 0 12px">`;
+const nudge=()=>{if(!(S.workers.length||S.funds.length||S.exps.length))return'';const d=(Date.now()-new Date((S.lastShare||'2000-01-01')+'T00:00'))/864e5;return d>7?'<div class="warn">Send a backup to Google Drive or WhatsApp. If this phone is lost, the records are lost. <button class="lnk" onclick="backup()">Send backup</button></div>':''};
+const CATS=['Items','Food','Transport','Tools','Other'];
+let ecat='all',S=blank(),tab='home',adate=today(),mo=today().slice(0,7),wid='',storeOK=true,sq=Promise.resolve();
+const std=()=>S.std||8;
+const tot=()=>{const r=sum(S.funds),e=sum(S.exps),p=sum(S.pays);return{r,e,p,b:r-e-p}};
+const pay=x=>{const n=x.r*Math.min(x.h,x.s)/x.s,v=x.o*x.t;return{n,v,t:n+v}};
+const recs=(id,m)=>Object.keys(S.att).sort().filter(d=>S.att[d][id]&&(!m||d.startsWith(m))).map(d=>{const x=S.att[d][id],p=pay(x);return{d,h:x.h,o:x.o,dy:Math.min(x.h,x.s)/x.s,n:p.n,v:p.v,t:p.t}});
+const agg=r=>r.reduce((a,x)=>({h:a.h+x.h,o:a.o+x.o,dy:a.dy+x.dy,n:a.n+x.n,v:a.v+x.v,t:a.t+x.t}),{h:0,o:0,dy:0,n:0,v:0,t:0});
+const wkOf=r=>{const g={};r.forEach(x=>(g[mon(x.d)]=g[mon(x.d)]||[]).push(x));return Object.keys(g).sort().map(k=>({k,e:addD(k,6),...agg(g[k])}))};
+
+/* ---- safe storage: IndexedDB + localStorage copy + 7 daily backups ---- */
+let dbp;const db=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('sitebook',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idbGet=async k=>{const d=await db();return new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+const idbSet=async(k,v)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)})};
+const bc=window.BroadcastChannel?new BroadcastChannel('sitebook'):null;
+if(bc)bc.onmessage=async()=>{await load();render()};
+async function load(){let a=null,b=null;try{a=JSON.parse(await idbGet('data'))}catch(e){}try{b=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ const p=[a,b].filter(x=>x&&Array.isArray(x.workers)&&Array.isArray(x.funds)).sort((x,y)=>(y.ts||0)-(x.ts||0))[0];S=Object.assign(blank(),p||{})}
+function save(){S.ts=Date.now();const j=JSON.stringify(S);let l=false;try{localStorage.setItem(KEY,j);l=true}catch(e){}
+ sq=sq.then(()=>idbSet('data',j)).then(()=>{storeOK=true},()=>{storeOK=l;if(!l){toast('NOT SAVED: storage is unavailable');render()}});
+ if(l)storeOK=true;if(bc)bc.postMessage(S.ts)}
+const done=()=>{save();closeSheet();render()};
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function openSheet(h){$('#sh').innerHTML=h;$('#ov').hidden=false}
+function closeSheet(){$('#ov').hidden=true}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+function ask(msg,label,fn){openSheet(`<h2>${msg}</h2><div class="acts"><button class="btn danger" id="ok">${label}</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`);$('#ok').onclick=()=>{closeSheet();fn()}}
+const empty=(t,s)=>`<div class="empty"><b>${t}</b><p>${s}</p></div>`;
+function go(t){if(t!==tab)qs='';tab=t;render();scrollTo(0,0)}
+function openW(id,m){wid=id;mo=m||adate.slice(0,7);go('wk')}
+const mBar=()=>`<div class="dn"><button class="sq" onclick="shiftM(-1)">‹</button><input type="month" value="${mo}" onchange="mo=this.value||mo;render()"><button class="sq" onclick="shiftM(1)">›</button></div>`;
+function shiftM(n){const d=new Date(mo+'-01T00:00');d.setMonth(d.getMonth()+n);mo=iso(d).slice(0,7);render()}
+
+/* ---- screens ---- */
+function vHome(){const t=tot(),a=S.att[today()]||{},act=S.workers.filter(w=>!w.gone),pr=act.filter(w=>a[w.id]&&a[w.id].h>0).length,ab=act.filter(w=>a[w.id]&&a[w.id].h===0).length;
+ const cats={};if(S.pays.length)cats['Workers’ pay']=sum(S.pays);S.exps.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+ +e.amt);
+ const rec=[...S.funds.map(x=>({d:x.date,n:x.name,a:x.amt,k:1})),...S.exps.map(x=>({d:x.date,n:x.name,a:x.amt,k:0}))].sort((x,y)=>y.d.localeCompare(x.d)).slice(0,6);
+ return nudge()+`<div class="hero"><small>Balance in hand</small><b class="${t.b<0?'neg':''}">${money(t.b)}</b><div class="hs"><span>Received<br><b>${money(t.r)}</b></span><span>Spent<br><b>${money(t.e)}</b></span><span>Paid to workers<br><b>${money(t.p)}</b></span></div></div>
+<div class="card"><div class="ch"><h3>Today’s attendance</h3><button class="lnk" onclick="adate=today();go('att')">Open</button></div>${act.length?`<div class="chips"><span class="chip p">${pr} present</span><span class="chip a">${ab} absent</span><span class="chip">${act.length-pr-ab} not marked</span></div>`:'<p class="mut">Add your workers in Attendance to start.</p>'}</div>
+<div class="acts" style="margin:0 0 12px"><button class="btn" onclick="fundForm()">+ Money received</button><button class="btn2" onclick="expForm()">+ Expense</button><button class="btn2" onclick="go('pay')">All workers</button></div>
+${Object.keys(cats).length?`<div class="card"><h3>Spending by type</h3>${Object.entries(cats).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join('')}</div>`:''}
+<div class="card"><h3>Recent entries</h3>${rec.length?rec.map(r=>`<div class="row"><span>${esc(r.n)}<br><small>${fd(r.d)}</small></span><b style="color:${r.k?'var(--ok)':'var(--red)'}">${r.k?'+':'−'} ${money(r.a)}</b></div>`).join(''):'<p class="mut">Nothing yet. Add money received or an expense.</p>'}</div>`}
+
+function vFunds(){const l=fq([...S.funds]).sort((a,b)=>b.date.localeCompare(a.date));
+ return sbox()+`<div class="bar"><div><small>Total received</small><b>${money(sum(S.funds))}</b></div><button class="btn" onclick="fundForm()">+ Add money</button></div>`+
+ (l.length?l.map(f=>{const p=S.pays.filter(x=>x.fundId===f.id),pa=sum(p);return `<div class="card"><div class="ch"><div><h3>${esc(f.name)}</h3><small>${fd(f.date)}${f.note?', '+esc(f.note):''}</small></div><b>${money(f.amt)}</b></div>
+<p class="note">Used ${money(fundUsed(f.id))}, left ${money(f.amt-fundUsed(f.id))}</p>${pa?`<p class="note">Divided ${money(pa)} among ${new Set(p.map(x=>x.wid)).size} workers <button class="lnk" onclick="undoDiv('${f.id}')">Undo</button></p>`:''}
+<div class="acts"><button class="btn2" onclick="divForm('${f.id}')">Divide per head</button><button class="lnk" onclick="fundForm('${f.id}')">Edit</button><button class="lnk red" onclick="delItem('funds','${f.id}')">Delete</button></div></div>`}).join(''):empty('No money added yet','Tap “Add money” when the builder sends you money.'))}
+function fundForm(id){const f=S.funds.find(x=>x.id===id)||{};
+ openSheet(`<h2>${id?'Edit':'Add'} money received</h2><label>Name<input id="fn" value="${esc(f.name||'')}" placeholder="e.g. Cement money, Food, Wages"></label><label>Amount (Rs)<input id="fa" type="number" inputmode="decimal" value="${f.amt||''}"></label><label>Date<input id="fdt" type="date" value="${f.date||today()}"></label><label>Note (optional)<input id="fo" value="${esc(f.note||'')}"></label><div class="acts"><button class="btn" onclick="saveFund('${id||''}')">Save</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function saveFund(id){const n=$('#fn').value.trim(),a=parseFloat($('#fa').value);if(!n||!(a>0))return toast('Enter a name and an amount above 0');
+ const o={name:n,amt:a,date:$('#fdt').value||today(),note:$('#fo').value.trim()};chk(o.date>today()?['The date is in the future.']:[],()=>{if(id)Object.assign(S.funds.find(x=>x.id===id),o);else S.funds.push({id:uid(),...o});lg('Money received '+o.name+' '+money(a));done()})}
+
+const catList=()=>[...new Set([...CATS,...S.exps.map(x=>x.cat)])];
+const wname=p=>{const w=S.workers.find(x=>x.id===p.wid);return w?w.name+(w.gone?' (removed)':''):(p.wn?p.wn+' (deleted)':'Deleted worker')};
+const byW=()=>{const by={};S.pays.forEach(p=>{const o=by[wname(p)]=by[wname(p)]||{n:0,t:0};o.n++;o.t+=+p.amt});return by};
+const ecard=x=>`<div class="card"><div class="ch"><div><h3>${esc(x.name)}</h3><small>${esc(x.cat)}, ${fd(x.date)}</small></div><b>${money(x.amt)}</b></div><div class="acts"><button class="lnk" onclick="expForm('${x.id}')">Edit</button><button class="lnk red" onclick="delItem('exps','${x.id}')">Delete</button></div></div>`;
+function setE(k){ecat=k;render()}
+function vExps(){const wp=sum(S.pays),C=catList().filter(c=>S.exps.some(x=>x.cat===c)),srt=a=>[...a].sort((x,y)=>y.date.localeCompare(x.date));
+ if(ecat!=='all'&&ecat!=='workers'&&!C.includes(ecat))ecat='all';
+ const ch=(k,l,v)=>`<button data-k="${esc(k)}" class="${ecat===k?'on':''}" onclick="setE(this.dataset.k)">${esc(l)}<br><b>${money(v)}</b></button>`;let body;
+ if(ecat==='workers'){body=S.pays.length?`<div class="card tb"><h3>By worker</h3><table><tr><th>Worker</th><th>Payments</th><th>Total</th></tr>${Object.entries(byW()).map(([k,o])=>`<tr><td>${esc(k)}</td><td>${o.n}</td><td>${money(o.t)}</td></tr>`).join('')}<tr class="tt"><td>Total</td><td>${S.pays.length}</td><td>${money(wp)}</td></tr></table></div><div class="card"><h3>Every payment</h3>${srt(S.pays).map(p=>`<div class="row"><span>${esc(wname(p))}<br><small>${fd(p.date)}, ${esc(p.note||(S.funds.find(f=>f.id===p.fundId)||{}).name||'Payment')}</small></span><b>${money(p.amt)}</b></div>`).join('')}</div>`:empty('No payments to workers yet','Pay workers from Attendance.')}
+ else{const l=fq(srt(ecat==='all'?S.exps:S.exps.filter(x=>x.cat===ecat)));
+  body=(ecat==='all'&&(C.length||wp)?`<div class="card tb"><h3>By type</h3><table>${C.map(c=>`<tr><td>${esc(c)}</td><td>${money(sum(S.exps.filter(x=>x.cat===c)))}</td></tr>`).join('')}<tr><td>Workers’ pay</td><td>${money(wp)}</td></tr><tr class="tt"><td>Total</td><td>${money(sum(S.exps)+wp)}</td></tr></table></div>`:'')+(l.length?l.map(ecard).join(''):empty('No expenses here yet','Tap “Add expense”.'))}
+ const tv=ecat==='workers'?wp:ecat==='all'?sum(S.exps)+wp:sum(S.exps.filter(x=>x.cat===ecat));
+ return sbox()+`<div class="cs">${ch('all','All',sum(S.exps)+wp)}${ch('workers','Workers’ pay',wp)}${C.map(c=>ch(c,c,sum(S.exps.filter(x=>x.cat===c)))).join('')}</div>
+<div class="bar"><div><small>${ecat==='workers'?'Paid to workers':ecat==='all'?'Total spent':esc(ecat)}</small><b>${money(tv)}</b></div>${ecat==='workers'?'':'<button class="btn" onclick="expForm()">+ Add expense</button>'}</div>
+<div class="acts" style="margin:0 0 12px"><button class="btn2" onclick="exportExp(ecat)">Download this record</button></div>
+${ecat!=='all'&&ecat!=='workers'?`<label>Budget for ${esc(ecat)} (Rs)<input type="number" inputmode="decimal" value="${S.bud[ecat]||''}" onchange="S.bud[ecat]=parseFloat(this.value)||0;save();render()"></label>${S.bud[ecat]?`<p class="${tv>S.bud[ecat]?'warn':'note'}">${tv>S.bud[ecat]?'Over budget by '+money(tv-S.bud[ecat]):'Left in budget: '+money(S.bud[ecat]-tv)}</p>`:''}`:''}`+body}
+function exportExp(k){try{const srt=a=>[...a].sort((x,y)=>x.date.localeCompare(y.date));
+ const ex=a=>[['Date','What for','Type','Amount (Rs)'],...srt(a).map(x=>[x.date,x.name,x.cat,x.amt]),['','','Total',sum(a)]];
+ const pr=[['Date','Worker','Details','Amount (Rs)'],...srt(S.pays).map(p=>[p.date,wname(p),p.note||(S.funds.find(f=>f.id===p.fundId)||{}).name||'Payment',p.amt]),['','','Total',sum(S.pays)]];
+ const bw=[['Worker','Payments','Total (Rs)'],...Object.entries(byW()).map(([n,o])=>[n,o.n,r2(o.t)]),['Total',S.pays.length,sum(S.pays)]];let sh,fn;
+ if(k==='workers'){fn='Workers-pay';sh=[['By worker',bw,[26,12,16]],['Payments',pr,[12,26,28,14]]]}
+ else if(k==='all'){fn='All-expenses';const ty=[['Type','Total (Rs)'],...catList().filter(c=>S.exps.some(x=>x.cat===c)).map(c=>[c,sum(S.exps.filter(x=>x.cat===c))]),['Workers pay',sum(S.pays)],['Total',sum(S.exps)+sum(S.pays)]];sh=[['By type',ty,[24,16]],['Expenses',ex(S.exps),[12,28,14,14]],['Workers pay',pr,[12,26,28,14]]]}
+ else{fn=k.replace(/[^A-Za-z0-9]+/g,'_');sh=[[k,ex(S.exps.filter(x=>x.cat===k)),[12,28,14,14]]]}
+ saveFile('SiteBook-'+fn+'-'+today()+'.xlsx',xlsx(sh))}catch(e){toast('Could not make the Excel file')}}
+function expForm(id){const x=S.exps.find(y=>y.id===id)||{};
+ openSheet(`<h2>${id?'Edit':'Add'} expense</h2><label>What was it for<input id="en" value="${esc(x.name||'')}" placeholder="e.g. 20 bags cement"></label><label>Amount (Rs)<input id="ea" type="number" inputmode="decimal" value="${x.amt||''}"></label><label>Type of expense<input id="ec" list="cl" value="${esc(x.cat||'Items')}"><datalist id="cl">${catList().map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label><label>Paid from the money received (optional)<select id="ef"><option value="">Not linked</option>${S.funds.map(f=>`<option value="${f.id}"${f.id===x.fid?' selected':''}>${esc(f.name)}</option>`).join('')}</select></label><label>Date<input id="ed" type="date" value="${x.date||today()}"></label><div class="acts"><button class="btn" onclick="saveExp('${id||''}')">Save</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function saveExp(id){const n=$('#en').value.trim(),a=parseFloat($('#ea').value);if(!n||!(a>0))return toast('Enter a name and an amount above 0');
+ const o={name:n,amt:a,cat:$('#ec').value.trim()||'Other',fid:$('#ef').value,date:$('#ed').value||today()};const w=[];if(o.date>today())w.push('The date is in the future.');if(!id&&a>tot().b+.005)w.push('This is more than the balance in hand ('+money(tot().b)+').');chk(w,()=>{if(id)Object.assign(S.exps.find(x=>x.id===id),o);else S.exps.push({id:uid(),...o});lg('Expense '+o.name+' '+money(a));done()})}
+function delItem(k,id){ask('Delete this entry? You can restore it from Trash.','Delete',()=>{const x=S[k].find(y=>y.id===id);let pp=[];if(k==='funds'){pp=S.pays.filter(p=>p.fundId===id);S.pays=S.pays.filter(p=>p.fundId!==id)}tr(k,{x,pp});lg('Deleted '+(k==='funds'?'money ':'expense ')+x.name+' '+money(x.amt));S[k]=S[k].filter(y=>y.id!==id);save();render();toast('Moved to Trash')})}
+function undoDiv(id){ask('Undo this division?','Undo',()=>{S.pays=S.pays.filter(p=>p.fundId!==id);save();render()})}
+
+function divForm(id){const f=S.funds.find(x=>x.id===id),left=Math.max(0,f.amt-sum(S.pays.filter(p=>p.fundId===id))),w=S.workers.filter(x=>!x.gone);
+ if(!w.length)return toast('Add workers in Attendance first');
+ openSheet(`<h2>Divide “${esc(f.name)}”</h2><label>Amount to divide (Rs)<input id="da" type="number" inputmode="decimal" value="${left}" oninput="dcalc()"></label>
+<div class="acts" style="margin:0"><button class="btn2" onclick="dsel(0)">Everyone</button><button class="btn2" onclick="dsel(1)">Present on ${fd(adate)}</button></div>
+<div class="wl">${w.map(x=>`<label class="ck"><input type="checkbox" class="dw" value="${x.id}" checked onchange="dcalc()">${esc(x.name)}</label>`).join('')}</div>
+<div class="calc" id="dc"></div><div class="acts"><button class="btn" onclick="saveDiv('${id}')">Save division</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`);dcalc()}
+function dsel(p){const a=S.att[adate]||{};document.querySelectorAll('.dw').forEach(c=>c.checked=!p||(a[c.value]&&a[c.value].h>0));dcalc()}
+function dshare(){const a=parseFloat($('#da').value)||0,n=document.querySelectorAll('.dw:checked').length;return{a,n,e:n?Math.floor(a/n*100)/100:0}}
+function dcalc(){const{a,n,e}=dshare();$('#dc').innerHTML=n?`${money(a)} ÷ ${n} workers = <b>${money(e)}</b> each`+(a-e*n>.004?`<br><small>Left over: ${money(a-e*n)}</small>`:''):'Select at least one worker'}
+function saveDiv(id){const{a,n,e}=dshare();if(!(a>0)||!n||!(e>0))return toast('Check the amount and the workers');
+ document.querySelectorAll('.dw:checked').forEach(c=>S.pays.push({id:uid(),fundId:id,wid:c.value,amt:e,date:today(),note:''}));done();toast('Divided: '+money(e)+' each')}
+
+function vAtt(){const a=S.att[adate]||{},act=fq(S.workers.filter(w=>!w.gone));
+ return sbox()+`<div class="dn"><button class="sq" onclick="adate=addD(adate,-1);render()">‹</button><input type="date" value="${adate}" onchange="adate=this.value||today();render()"><button class="sq" onclick="adate=addD(adate,1);render()">›</button></div>
+<div class="acts" style="margin:0 0 12px"><button class="btn" onclick="workerForm()">+ Add worker</button><button class="btn2" onclick="go('pay')">All workers</button>${act.length?'<button class="btn2" onclick="allFull()">Everyone full day</button><button class="btn2" onclick="copyY()">Copy yesterday</button><button class="btn2" onclick="offDay()">Day off</button><button class="btn2" onclick="allForm()">Pay all workers</button>':''}</div>`+
+ (act.length?act.map(w=>{const x=a[w.id];return `<div class="card"><div class="ch"><div><h3>${esc(w.name)}</h3><small>${money(w.rate)} per day, ${money(w.otr)} per overtime hour</small></div><div style="display:flex"><button class="lnk" onclick="payForm('${w.id}')">Pay</button><button class="lnk" onclick="openW('${w.id}')">Details ›</button></div></div>
+${x?`<div class="two"><label>Hours worked<input type="number" inputmode="decimal" min="0" max="24" step="any" value="${x.h}" onchange="setH('${w.id}','h',this.value)"></label><label>Overtime hours<input type="number" inputmode="decimal" min="0" max="24" step="any" value="${x.o}" onchange="setH('${w.id}','o',this.value)"></label></div><p class="note" id="p${w.id}">Pay for the day: ${money(pay(x).t)}</p>`:''}
+<div class="seg"><button class="${x&&x.h>0?'on P':''}" onclick="mk('${w.id}',1)">Full day</button><button class="${x&&x.h===0?'on A':''}" onclick="mk('${w.id}',0)">Absent</button>${x?`<button onclick="clr('${w.id}')">Clear</button>`:''}</div></div>`}).join(''):empty('No workers yet','Tap “Add worker” and enter the pay rates.'))}
+function mk(id,f){const w=S.workers.find(x=>x.id===id),d=S.att[adate]=S.att[adate]||{},o=d[id];d[id]={h:f?std():0,o:f&&o?o.o:0,r:w.rate,t:w.otr,s:std()};save();render()}
+function setH(id,k,v){const x=S.att[adate][id],w=S.workers.find(y=>y.id===id);x[k]=Math.min(24,Math.max(0,parseFloat(v)||0));if(!x.r)x.r=w.rate;if(!x.t)x.t=w.otr;save();$('#p'+id).textContent='Pay for the day: '+money(pay(x).t)}
+function clr(id){delete S.att[adate][id];if(!Object.keys(S.att[adate]).length)delete S.att[adate];save();render()}
+function allFull(){S.workers.filter(w=>!w.gone).forEach(w=>{const d=S.att[adate]=S.att[adate]||{};if(!d[w.id])d[w.id]={h:std(),o:0,r:w.rate,t:w.otr,s:std()}});save();render()}
+function workerForm(id){const w=S.workers.find(x=>x.id===id)||{};
+ openSheet(`<h2>${id?'Edit':'Add'} worker</h2><label>Name<input id="wn" value="${esc(w.name||'')}"></label><label>Job (optional)<input id="wr" value="${esc(w.role||'')}" placeholder="Mason, helper…"></label><label>Phone (optional)<input id="wp" type="tel" value="${esc(w.phone||'')}"></label><label>Crew or team (optional)<input id="wc" value="${esc(w.crew||'')}"></label><label>Joined on (optional)<input id="wj" type="date" value="${w.joined||''}"></label><label>Pay for a normal day (Rs)<input id="wd" type="number" inputmode="decimal" value="${w.rate||''}"></label><label>Pay per overtime hour (Rs)<input id="wo" type="number" inputmode="decimal" value="${w.otr||''}"></label><div class="acts"><button class="btn" onclick="saveW('${id||''}')">Save</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function saveW(id){const n=$('#wn').value.trim();if(!n)return toast('Type the worker’s name');
+ const o={name:n,role:$('#wr').value.trim(),phone:$('#wp').value.trim(),crew:$('#wc').value.trim(),joined:$('#wj').value,rate:Math.max(0,parseFloat($('#wd').value)||0),otr:Math.max(0,parseFloat($('#wo').value)||0)};
+ if(id){const w=S.workers.find(x=>x.id===id),ch=(w.rate!==o.rate||w.otr!==o.otr)&&recs(id).length;Object.assign(w,o);if(ch){save();render();openSheet(`<h2>Pay rates changed</h2><p>Use the new rates for this worker’s earlier days too? Payments already made do not change.</p><label>From this date<input id="rd" type="date" value="${today()}"></label><div class="acts"><button class="btn" onclick="applyRates('${id}',2)">Apply from this date</button><button class="btn2" onclick="applyRates('${id}',1)">All days</button><button class="btn2" onclick="applyRates('${id}',0)">New days only</button></div>`);return}}else S.workers.push({id:uid(),...o});done()}
+function rmW(id){const w=S.workers.find(x=>x.id===id);ask('Remove '+esc(w.name)+'? Past attendance and payments stay in your records.','Remove',()=>{w.gone=true;save();go('att')})}
+
+function vWk(){const w=S.workers.find(x=>x.id===wid);if(!w){tab='att';return vAtt()}
+ const r=recs(wid,mo),g=agg(r),ps=S.pays.filter(p=>p.wid===wid),pm=ps.filter(p=>p.date.startsWith(mo)),due=agg(recs(wid)).t+adjOf(wid)-sum(ps);
+ return `<div class="card"><div class="ch"><div><h2 style="margin:0">${esc(w.name)}</h2><small>${esc([w.role,w.crew,w.phone,w.joined?'joined '+fd(w.joined):''].filter(Boolean).join(', ')||'No job or phone saved')}</small></div><button class="lnk" onclick="workerForm('${w.id}')">Edit</button></div><div class="chips"><span class="chip">${money(w.rate)} per day</span><span class="chip">${money(w.otr)} per overtime hour</span></div></div>
+${mBar()}
+<div class="hero"><small>Earned in ${mname()}</small><b>${money(g.t)}</b><div class="hs"><span>Days<br><b>${r2(g.dy)}</b></span><span>Overtime<br><b>${r2(g.o)} h</b></span><span>Paid<br><b>${money(sum(pm))}</b></span></div></div>
+<div class="card"><div class="row"><span>Hours worked</span><b>${r2(g.h)}</b></div><div class="row"><span>Normal pay</span><b>${money(g.n)}</b></div><div class="row"><span>Overtime pay</span><b>${money(g.v)}</b></div>${adjOf(wid,mo)?`<div class="row"><span>Bonus and fines this month</span><b>${money(adjOf(wid,mo))}</b></div>`:''}<div class="row"><span>Total earned this month</span><b>${money(g.t+adjOf(wid,mo))}</b></div><div class="row"><span>Paid this month</span><b>${money(sum(pm))}</b></div><div class="row"><span>Still to pay (all months)</span><b style="color:${due>0?'var(--red)':'var(--ok)'}">${money(due)}</b></div></div>
+<div class="acts" style="margin:0 0 12px"><button class="btn" onclick="payForm('${w.id}')">Pay worker</button><button class="btn2" onclick="exportXlsx('${w.id}')">Excel</button><button class="btn2" onclick="slip('${w.id}')">Pay slip PDF</button></div>
+<div class="card tb"><h3>Weekly record</h3>${r.length?`<table><tr><th>Week</th><th>Hours</th><th>OT h</th><th>Amount</th></tr>${wkOf(r).map(k=>`<tr><td>${sd(k.k)} to ${sd(k.e)}</td><td>${r2(k.h)}</td><td>${r2(k.o)}</td><td>${money(k.t)}</td></tr>`).join('')}<tr class="tt"><td>Month</td><td>${r2(g.h)}</td><td>${r2(g.o)}</td><td>${money(g.t)}</td></tr></table>`:'<p class="mut">No attendance saved this month.</p>'}</div>
+<div class="card"><h3>Daily record</h3>${r.length?r.map(x=>`<div class="row" onclick="adate='${x.d}';go('att')"><span>${wd(x.d)} ${sd(x.d)}</span><span>${x.h>0?r2(x.h)+' h'+(x.o?' + '+r2(x.o)+' OT':''):'Absent'}</span><b>${money(x.t)}</b></div>`).join(''):'<p class="mut">No attendance saved this month.</p>'}</div>
+<div class="card"><h3>Payments to ${esc(w.name)}</h3>${ps.length?[...ps].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row"><span>${fd(p.date)}<br><small>${esc(p.note||(S.funds.find(f=>f.id===p.fundId)||{}).name||'Payment')}</small></span><span><b>${money(p.amt)}</b> <button class="lnk red" onclick="delPay('${p.id}')">Delete</button></span></div>`).join(''):'<p class="mut">No payments recorded yet.</p>'}</div>
+${S.adj.some(x=>x.wid===wid)?`<div class="card"><h3>Bonuses and fines</h3>${S.adj.filter(x=>x.wid===wid).map(x=>`<div class="row"><span>${fd(x.date)}<br><small>${x.k==='b'?'Bonus':'Fine'}${x.note?', '+esc(x.note):''}</small></span><span><b>${x.k==='b'?'+':'−'} ${money(x.amt)}</b><button class="lnk red" onclick="delAdj('${x.id}')">Delete</button></span></div>`).join('')}</div>`:''}
+<div class="acts">${w.gone?`<button class="btn2" onclick="restoreW('${w.id}')">Restore worker</button><button class="lnk red" onclick="purge(['${w.id}'])">Delete forever</button>`:`<button class="lnk red" onclick="rmW('${w.id}')">Remove worker</button>`}</div>`}
+function payForm(id){if(id)wid=id;const w=S.workers.find(x=>x.id===wid);if(!w)return;const due=agg(recs(wid)).t+adjOf(wid)-sum(S.pays.filter(p=>p.wid===wid));
+ openSheet(`<h2>Pay ${esc(w.name)}</h2><p class="mut">Still to pay: <b>${money(due)}</b></p><label>Amount (Rs)<input id="pa" type="number" inputmode="decimal" value="${due>0?r2(due):''}"></label><label>Type<select id="pk"><option value="w">Wages</option><option value="a">Advance</option><option value="b">Bonus (adds to what he is owed)</option><option value="f">Fine (takes off what he is owed)</option></select></label><label>Date<input id="pd" type="date" value="${today()}"></label><label>Note (optional)<input id="pn" placeholder="Advance, weekly pay…"></label><div class="acts"><button class="btn" onclick="savePay()">Pay</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function savePay(){const a=parseFloat($('#pa').value);if(!(a>0))return toast('Enter an amount above 0');const d=$('#pd').value||today(),k=$('#pk').value,n=$('#pn').value.trim(),w=[];
+ if(d>today())w.push('The date is in the future.');
+ if(k==='b'||k==='f')return chk(w,()=>{S.adj.push({id:uid(),wid,k,amt:a,date:d,note:n});lg((k==='b'?'Bonus ':'Fine ')+money(a)+' for '+wname({wid}));done();toast('Saved')});
+ const due=agg(recs(wid)).t+adjOf(wid)-sum(S.pays.filter(p=>p.wid===wid));
+ if(k!=='a'&&a>due+.005)w.push('This is more than the '+money(Math.max(0,due))+' still owed.');
+ if(S.pays.some(p=>p.wid===wid&&p.amt===a&&p.date===d))w.push('A payment of the same amount to this worker on this date already exists.');
+ chk(w,()=>{S.pays.push({id:uid(),fundId:'',wid,amt:a,date:d,k,note:n});lg('Paid '+money(a)+' to '+wname({wid}));done();toast('Paid '+money(a))})}
+function chk(w,fn){const b=$('#sh .btn');if(!w.length||b.dataset.w===w.join('|'))return fn();b.dataset.w=w.join('|');let e=$('#wn');if(!e){e=document.createElement('div');e.id='wn';e.className='warn';$('#sh').prepend(e)}e.innerHTML=w.map(x=>'• '+esc(x)).join('<br>');b.textContent='Save anyway'}
+function allForm(){const w=S.workers.filter(x=>!x.gone);if(!w.length)return toast('Add workers first');
+ openSheet(`<h2>Pay all workers</h2><label>Normal day pay for one worker (Rs)<input id="ba" type="number" inputmode="decimal" oninput="bcalc()"></label><label>Date<input id="bd" type="date" value="${today()}"></label>
+<div class="acts" style="margin:0"><button class="btn2" onclick="bsel(0)">Everyone</button><button class="btn2" onclick="bsel(1)">Present on ${fd(adate)}</button></div>
+<p class="mut" style="margin:10px 0 0">Tick the workers. Type overtime pay only for those who worked overtime.</p>
+<div class="wl">${w.map(x=>`<div class="row"><label class="ck" style="flex:1"><input type="checkbox" class="bw" value="${x.id}" checked onchange="bcalc()">${esc(x.name)}</label><input class="bo" data-i="${x.id}" type="number" inputmode="decimal" placeholder="Overtime Rs" style="width:120px;margin:0" oninput="bcalc()"></div>`).join('')}</div>
+<div class="calc" id="bt"></div><div class="acts"><button class="btn" onclick="saveAll()">Pay all</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`);bcalc()}
+function bsel(p){const a=S.att[adate]||{};document.querySelectorAll('.bw').forEach(c=>c.checked=!p||(a[c.value]&&a[c.value].h>0));bcalc()}
+function ball(){const n=parseFloat($('#ba').value)||0;return[...document.querySelectorAll('.bw:checked')].map(c=>({id:c.value,n,o:parseFloat(document.querySelector('.bo[data-i="'+c.value+'"]').value)||0}))}
+function bcalc(){const L=ball(),n=L.length,b=(parseFloat($('#ba').value)||0)*n,o=L.reduce((s,x)=>s+x.o,0);$('#bt').innerHTML=n?`${n} workers: normal pay <b>${money(b)}</b>${o?`<br>Overtime: <b>${money(o)}</b>`:''}<br>Total: <b>${money(b+o)}</b>`:'Select at least one worker'}
+function saveAll(){const L=ball();if(!L.length)return toast('Select at least one worker');if(!L.some(x=>x.n+x.o>0))return toast('Enter the normal day pay or overtime');
+ const d=$('#bd').value||today();let c=0;L.forEach(x=>{const a=x.n+x.o;if(a>0){c++;S.pays.push({id:uid(),fundId:'',wid:x.id,amt:a,date:d,note:'Day pay '+money(x.n)+(x.o?' + overtime '+money(x.o):'')})}});done();toast('Paid '+c+' workers')}
+function delPay(id){ask('Delete this payment? You can restore it from Trash.','Delete',()=>{const p=S.pays.find(x=>x.id===id);tr('pays',{x:p,pp:[]});lg('Deleted payment '+money(p.amt)+' to '+wname(p));S.pays=S.pays.filter(x=>x.id!==id);save();render()})}
+
+function vPay(){const ws=S.workers.filter(w=>!w.gone),G={dy:0,o:0,t:0,p:0,d:0},gone=S.workers.filter(w=>w.gone).length;
+ const cards=ws.map(w=>{const g=agg(recs(w.id,mo)),a=agg(recs(w.id)),pm=sum(S.pays.filter(x=>x.wid===w.id&&x.date.startsWith(mo))),due=a.t+adjOf(w.id)-sum(S.pays.filter(x=>x.wid===w.id));G.dy+=g.dy;G.o+=g.o;G.t+=g.t;G.p+=pm;G.d+=due;
+  return `<div class="card" onclick="openW('${w.id}','${mo}')"><div class="ch"><div><h3>${esc(w.name)}</h3><small>${esc([w.role,w.phone].filter(Boolean).join(', ')||'No job or phone')}</small></div><b>${money(g.t)}</b></div><div class="chips"><span class="chip">${money(w.rate)}/day</span><span class="chip">${money(w.otr)}/OT hour</span><span class="chip">${r2(g.dy)} days</span><span class="chip">${r2(g.o)} OT h</span><span class="chip">Paid ${money(pm)}</span><span class="chip ${due>0?'a':'p'}">To pay ${money(due)}</span></div></div>`}).join('');
+ return mBar()+(ws.length?`<div class="hero"><small>All workers, ${mname()}</small><b>${money(G.t)}</b><div class="hs"><span>Days<br><b>${r2(G.dy)}</b></span><span>Paid<br><b>${money(G.p)}</b></span><span>Still to pay<br><b>${money(G.d)}</b></span></div></div>`+cards:empty('No workers yet','Add workers in Attendance first.'))+`<div class="acts"><button class="btn" onclick="allForm()">Pay all workers</button><button class="btn2" onclick="exportWorkers()">Download details</button><button class="btn2" onclick="stmt()">Statement PDF</button></div><div class="acts" style="margin-top:0"><button class="btn2" onclick="rmMulti()">Remove workers</button><button class="btn2" onclick="go('del')">Deleted workers${gone?' ('+gone+')':''}</button></div>`}
+function vDel(){const ws=S.workers.filter(w=>w.gone);
+ return `<div class="acts" style="margin:0 0 12px"><button class="btn2" onclick="go('pay')">‹ All workers</button>${ws.length?'<button class="btn2" onclick="exportWorkers(1)">Download details</button><button class="btn danger" onclick="purge(S.workers.filter(w=>w.gone).map(w=>w.id))">Delete all forever</button>':''}</div>`+
+ (ws.length?ws.map(w=>{const a=agg(recs(w.id)),pd=sum(S.pays.filter(p=>p.wid===w.id));return `<div class="card"><div class="ch"><div><h3>${esc(w.name)}</h3><small>${esc([w.role,w.phone].filter(Boolean).join(', ')||'No job or phone')}</small></div><b>${money(a.t)}</b></div><div class="chips"><span class="chip">${money(w.rate)}/day</span><span class="chip">${money(w.otr)}/OT hour</span><span class="chip">${r2(a.dy)} days</span><span class="chip">${r2(a.o)} OT h</span><span class="chip">Paid ${money(pd)}</span></div><div class="acts"><button class="btn2" onclick="openW('${w.id}')">Full record</button><button class="btn2" onclick="restoreW('${w.id}')">Restore</button><button class="lnk red" onclick="purge(['${w.id}'])">Delete forever</button></div></div>`}).join(''):empty('No deleted workers','Workers you remove appear here with everything kept.'))}
+function restoreW(id){S.workers.find(x=>x.id===id).gone=false;save();render();toast('Worker restored')}
+function rmMulti(){const w=S.workers.filter(x=>!x.gone);if(!w.length)return toast('No workers to remove');
+ openSheet(`<h2>Remove workers</h2><p class="mut">Removed workers move to “Deleted workers”. Nothing is lost.</p><div class="wl">${w.map(x=>`<label class="ck"><input type="checkbox" class="rw" value="${x.id}">${esc(x.name)}</label>`).join('')}</div><div class="acts"><button class="btn danger" onclick="rmSel()">Remove selected</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+function rmSel(){const ids=[...document.querySelectorAll('.rw:checked')].map(c=>c.value);if(!ids.length)return toast('Tick at least one worker');S.workers.forEach(w=>{if(ids.includes(w.id))w.gone=true});done();toast(ids.length+' removed')}
+function purge(ids){if(!ids.length)return;ask('Delete '+ids.length+' worker'+(ids.length>1?'s':'')+' forever? Their profile and attendance are erased. Their payments stay in your expense records. A backup file is saved first.','Delete forever',()=>{
+ autoBak(true);idbSet('bak-del',JSON.stringify({d:today(),j:JSON.stringify(S)})).catch(()=>{});
+ S.pays.forEach(p=>{if(ids.includes(p.wid)){const w=S.workers.find(x=>x.id===p.wid);if(w)p.wn=w.name}});
+ Object.keys(S.att).forEach(d=>{ids.forEach(i=>delete S.att[d][i]);if(!Object.keys(S.att[d]).length)delete S.att[d]});
+ S.workers=S.workers.filter(w=>!ids.includes(w.id));save();go('del');toast('Deleted forever. Backup saved to Downloads')})}
+function applyRates(id,m){const w=S.workers.find(x=>x.id===id),from=m===2?($('#rd').value||today()):'';if(m)Object.keys(S.att).forEach(d=>{if(d>=from&&S.att[d][id]){S.att[d][id].r=w.rate;S.att[d][id].t=w.otr}});lg('Changed pay rates for '+w.name);save();closeSheet();render();toast(m?'New rates applied':'New rates apply from now on')}
+function autoBak(force){if(!force&&(S.autoBak===false||S.lastBak===today()))return;
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'text/plain'}));a.download='SiteBook-backup-'+today()+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+ if(!force){S.lastBak=today();save();toast('Daily backup file sent to Downloads')}}catch(e){}}
+document.addEventListener('click',()=>{if(S.workers.length||S.funds.length||S.exps.length)autoBak(false)},true);
+function exportWorkers(g){try{const ws=S.workers.filter(w=>g?w.gone:true),nm=w=>w.name+(w.gone?' (removed)':'');
+ const pf=[['Worker','Status','Job','Phone','Day pay (Rs)','Overtime pay per hour (Rs)','Days worked','Hours','Overtime hours','Earned (Rs)','Paid (Rs)','Still to pay (Rs)']],dl=[['Date','Worker','Hours','Overtime hours','Day pay (Rs)','Overtime pay per hour (Rs)','Normal pay (Rs)','Overtime pay (Rs)','Total (Rs)']],wl=[['Week starting','Week ending','Worker','Hours','Overtime hours','Normal pay (Rs)','Overtime pay (Rs)','Total (Rs)']],py=[['Date','Worker','Details','Amount (Rs)']];
+ ws.forEach(w=>{const a=agg(recs(w.id)),ps=S.pays.filter(p=>p.wid===w.id);pf.push([w.name,w.gone?'Removed':'Active',w.role||'',w.phone||'',w.rate,w.otr,r2(a.dy),r2(a.h),r2(a.o),r2(a.t+adjOf(w.id)),sum(ps),r2(a.t+adjOf(w.id)-sum(ps))]);
+  recs(w.id).forEach(x=>{const r=S.att[x.d][w.id];dl.push([x.d,nm(w),x.h,x.o,r.r,r.t,r2(x.n),r2(x.v),r2(x.t)])});wkOf(recs(w.id)).forEach(k=>wl.push([k.k,k.e,nm(w),k.h,k.o,r2(k.n),r2(k.v),r2(k.t)]));
+  ps.forEach(p=>py.push([p.date,nm(w),p.note||(S.funds.find(f=>f.id===p.fundId)||{}).name||'Payment',p.amt]))});
+ saveFile('SiteBook-'+(g?'deleted':'all')+'-workers-'+today()+'.xlsx',xlsx([['Workers',pf,[22,10,14,14,12,16,12,10,14,14,12,16]],['Daily records',dl,[12,22,8,14,14,22,16,16,12]],['Weekly records',wl,[14,14,22,8,14,16,16,12]],['Payments',py,[12,22,28,14]]]))}catch(e){toast('Could not make the Excel file')}}
+
+function vHist(){return `<div class="card"><h3>Trash</h3>${S.trash.length?S.trash.map((t,i)=>`<div class="row"><span>${esc(t.x.x.name||wname(t.x.x))}<br><small>${t.k==='pays'?'Payment':t.k==='funds'?'Money received':'Expense'}, ${new Date(t.t).toLocaleDateString('en-GB')}</small></span><span><b>${money(t.x.x.amt)}</b><button class="lnk" onclick="untrash(${i})">Restore</button></span></div>`).join('')+'<div class="acts"><button class="lnk red" onclick="ask(\'Empty the Trash forever?\',\'Empty\',()=>{S.trash=[];save();render()})">Empty Trash</button></div>':'<p class="mut">Nothing deleted.</p>'}</div><div class="card"><h3>History</h3>${S.log.length?S.log.slice(0,80).map(l=>`<div class="row"><span>${esc(l.a)}</span><small>${new Date(l.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<p class="mut">No changes yet.</p>'}</div>`}
+function untrash(i){const t=S.trash.splice(i,1)[0];S[t.k].push(t.x.x);(t.x.pp||[]).forEach(p=>S.pays.push(p));lg('Restored '+(t.x.x.name||money(t.x.x.amt)));save();render()}
+function delAdj(id){S.adj=S.adj.filter(x=>x.id!==id);save();render()}
+function copyY(){const y=S.att[addD(adate,-1)];if(!y)return toast('Nothing saved for yesterday');const d=S.att[adate]=S.att[adate]||{};let c=0;S.workers.filter(w=>!w.gone).forEach(w=>{if(y[w.id]&&!d[w.id]){d[w.id]={...y[w.id],r:w.rate,t:w.otr,s:std()};c++}});save();render();toast(c+' copied')}
+function offDay(){ask('Mark '+fd(adate)+' as a day off for everyone?','Mark day off',()=>{const d=S.att[adate]=S.att[adate]||{};S.workers.filter(w=>!w.gone).forEach(w=>{d[w.id]={h:0,o:0,r:w.rate,t:w.otr,s:std(),l:1}});save();render()})}
+async function hp(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sb:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'sb:'+p)h=(h*31+c.charCodeAt(0))|0;return'x'+h}}
+function lockUI(){if(S.pin){$('#lk').hidden=false;$('#lp').value=''}}
+async function unlock(){if(await hp($('#lp').value)===S.pin){$('#lk').hidden=true;$('#lp').value=''}else toast('Wrong PIN')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(S.pin&&Date.now()-hid>60000)lockUI()});
+function pinForm(){openSheet(`<h2>${S.pin?'Change':'Set'} PIN lock</h2><p class="mut">The PIN keeps other people out of the app. It does not scramble the data. Write the PIN down: if it is forgotten, the records cannot be opened here.</p><label>New PIN (4 to 8 digits)<input id="np" type="password" inputmode="numeric" maxlength="8"></label><div class="acts"><button class="btn" onclick="setPin()">Save PIN</button>${S.pin?'<button class="btn2" onclick="setPin(1)">Turn PIN off</button>':''}<button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+async function setPin(off){const v=$('#np').value;if(off)S.pin='';else{if(!/^\d{4,8}$/.test(v))return toast('Use 4 to 8 digits');S.pin=await hp(v)}done();toast(off?'PIN turned off':'PIN saved')}
+const TOUR=['Welcome to Site Book. It keeps your money, expenses, workers and attendance on this phone.','Money: add every amount the builder sends. You can divide it between workers.','Expenses: record what you buy, by type. Each type has its own record you can download.','Attendance: add workers with their day and overtime pay, then tap Full day or Absent each day.','Tap the ? button on any page for help. Use More to send backups and download Excel files.'];
+function tour(){openSheet(`<h2>Quick tour ${ti+1} of ${TOUR.length}</h2><p>${TOUR[ti]}</p><div class="acts"><button class="btn" onclick="ti++;ti<TOUR.length?tour():tdone()">${ti<TOUR.length-1?'Next':'Done'}</button><button class="btn2" onclick="tdone()">Skip</button></div>`)}
+function tdone(){closeSheet();try{localStorage.setItem('sb-tour','1')}catch(e){}}
+async function check(){const R=[],t=(n,ok,d)=>R.push([n,ok,d||'']);let i=false,l=false,pr=false;
+ try{await idbSet('probe','1');i=(await idbGet('probe'))==='1'}catch(e){}try{localStorage.setItem('probe','1');l=localStorage.getItem('probe')==='1'}catch(e){}try{pr=await navigator.storage.persisted()}catch(e){}
+ t('Saving records (main)',i);t('Saving records (second copy)',l);t('Storage protected from clean-up',pr,pr?'':'The browser may clear data when the phone is low on space');
+ t('Share backup to WhatsApp or Drive',!!navigator.canShare);t('Opens without internet',!!(navigator.serviceWorker&&navigator.serviceWorker.controller),'Open the app link once with internet, close it, then open it again');t('Installed on home screen',matchMedia('(display-mode: standalone)').matches,'Chrome menu, then Add to Home screen');t('Screen size fits',innerWidth<=700,innerWidth+' px wide');
+ openSheet('<h2>Phone check</h2>'+R.map(r=>`<div class="row"><span>${r[0]}<br><small>${esc(r[2])}</small></span><b style="color:${r[1]?'var(--ok)':'var(--red)'}">${r[1]?'OK':'Check'}</b></div>`).join('')+'<p class="mut">'+esc(navigator.userAgent.slice(0,90))+'</p><div class="acts"><button class="btn" onclick="closeSheet()">Close</button></div>')}
+function printDoc(h){let d=$('#pd2');if(!d){d=document.createElement('div');d.id='pd2';document.body.appendChild(d)}d.innerHTML=h;document.body.classList.add('pp');setTimeout(()=>print(),150)}
+addEventListener('afterprint',()=>document.body.classList.remove('pp'));
+function stmt(){const ws=S.workers.filter(w=>!w.gone||recs(w.id,mo).length),T={dy:0,o:0,t:0,p:0};const rows=ws.map(w=>{const g=agg(recs(w.id,mo)),a=adjOf(w.id,mo),p=sum(S.pays.filter(x=>x.wid===w.id&&x.date.startsWith(mo)));T.dy+=g.dy;T.o+=g.o;T.t+=g.t+a;T.p+=p;return`<tr><td>${esc(w.name)}</td><td>${r2(g.dy)}</td><td>${r2(g.o)}</td><td>${money(g.t+a)}</td><td>${money(p)}</td></tr>`}).join('');
+ printDoc(`<h2>Site Book: monthly statement</h2><p>${mname()}</p><table><tr><th>Worker</th><th>Days</th><th>Overtime hours</th><th>Earned</th><th>Paid</th></tr>${rows}<tr><td><b>Total</b></td><td>${r2(T.dy)}</td><td>${r2(T.o)}</td><td>${money(T.t)}</td><td>${money(T.p)}</td></tr></table><p>Choose “Save as PDF” in the print window.</p><div class="sig"><span>Supervisor</span><span>Builder</span></div>`)}
+function slip(id){const w=S.workers.find(x=>x.id===id),g=agg(recs(id,mo)),a=adjOf(id,mo),p=sum(S.pays.filter(x=>x.wid===id&&x.date.startsWith(mo)));
+ printDoc(`<h2>Pay slip: ${esc(w.name)}</h2><p>${mname()}</p><table><tr><th>Item</th><th>Amount</th></tr><tr><td>Days worked ${r2(g.dy)}, normal pay</td><td>${money(g.n)}</td></tr><tr><td>Overtime ${r2(g.o)} hours</td><td>${money(g.v)}</td></tr><tr><td>Bonus and fines</td><td>${money(a)}</td></tr><tr><td><b>Earned</b></td><td><b>${money(g.t+a)}</b></td></tr><tr><td>Paid this month (wages and advances)</td><td>${money(p)}</td></tr></table><p>Choose “Save as PDF” in the print window.</p><div class="sig"><span>Worker</span><span>Supervisor</span></div>`)}
+/* ---- building estimates ---- */
+const BAG=1.25,DRYM=1.27,DRYC=1.54,MIXES=[[1,2,4],[1,1.5,3],[1,1,2],[1,3,6]],SANDS=[[4,'1:4 (strong)'],[5,'1:5 (normal)'],[6,'1:6 (light)']];
+const UN=[['sq ft',1,'A'],['marla',272.25,'A'],['kanal',5445,'A'],['sq m',10.7639,'A'],['cft',1,'V'],['m³',35.3147,'V'],['ft',1,'L'],['inch',1/12,'L'],['m',3.28084,'L'],['cm',0.0328084,'L']];
+const nf=n=>n.toLocaleString('en-PK',{maximumFractionDigits:Math.abs(n)<1?4:2});
+const ce=x=>Math.ceil(Math.round(x*1e6)/1e6);
+const CALC={
+wall:{n:'Brick wall',note:'Mortar is worked out from the brick size and joint, with 27% extra for dry volume and 10% for waste. ',f:[['L','Wall length (ft)',20],['H','Wall height (ft)',10],['T','Wall thickness',9,[[4.5,'4.5 in (half brick)'],[9,'9 in (one brick)']]],['O','Doors and windows (sq ft)',0],['S','Mortar mix',5,SANDS],['BL','Brick length (in)',9],['BW','Brick width (in)',4.5],['BH','Brick height (in)',3],['J','Mortar joint (in)',0.375]],
+ r:v=>{const a=Math.max(0,v.L*v.H-v.O),vol=a*v.T/12,n=vol*1728/Math.max((v.BL+v.J)*(v.BW+v.J)*(v.BH+v.J),1),wet=Math.max(0,vol-n*v.BL*v.BW*v.BH/1728),dry=wet*DRYM*1.1,c=dry/(1+v.S);return{rows:[['Wall area',a,'sq ft'],['Wall volume',vol,'cft'],['Bricks needed',n,'nos'],['Bricks to order (5% extra)',n*1.05,'nos'],['Cement',c/BAG,'bags of 50 kg'],['Sand',c*v.S,'cft']],add:{cement:c/BAG,sand:c*v.S,bricks:n*1.05}}}},
+conc:{n:'Concrete',note:'Dry volume is 1.54 times the wet volume, with 5% extra for waste. The steel figure is only a rough guess; the engineer’s drawing decides the real steel. ',f:[['L','Length (ft)',20],['W','Width (ft)',15],['D','Thickness or depth (in)',5],['N','Number of pieces',1],['M','Mix (cement:sand:crush)',0,[[0,'1:2:4 (common)'],[1,'1:1.5:3 (stronger)'],[2,'1:1:2 (very strong)'],[3,'1:3:6 (plain, no steel)']]],['P','Steel inside',1,[[1,'Slab (about 1%)'],[2,'Beam (about 2%)'],[2.5,'Column (about 2.5%)'],[0.8,'Footing (about 0.8%)'],[0,'Do not count steel']]]],
+ r:v=>{const vol=v.L*v.W*v.D/12*v.N,m=MIXES[v.M]||MIXES[0],s=m[0]+m[1]+m[2],dry=vol*DRYC*1.05,c=dry*m[0]/s,st=vol*0.0283168*v.P/100*7850;return{rows:[['Concrete',vol,'cft'],['Concrete',vol*0.0283168,'m³'],['Cement',c/BAG,'bags of 50 kg'],['Sand',dry*m[1]/s,'cft'],['Crush (stone)',dry*m[2]/s,'cft'],...(v.P?[['Steel, rough guess',st,'kg']]:[])],add:{cement:c/BAG,sand:dry*m[1]/s,agg:dry*m[2]/s,steel:st}}}},
+plas:{n:'Plaster',note:'10% waste is included. ',f:[['A','Area to plaster (sq ft)',100],['t','Thickness',0.5,[[0.375,'3/8 in (ceiling)'],[0.5,'1/2 in (wall)'],[0.75,'3/4 in (rough wall)']]],['S','Mortar mix',4,SANDS]],
+ r:v=>{const c=v.A*v.t/12*DRYM*1.1/(1+v.S);return{rows:[['Cement',c/BAG,'bags of 50 kg'],['Sand',c*v.S,'cft']],add:{cement:c/BAG,sand:c*v.S}}}},
+tile:{n:'Floor tiles',note:'The mortar bed uses 10% waste. ',f:[['A','Floor area (sq ft)',200],['TL','Tile length (in)',24],['TW','Tile width (in)',24],['X','Extra for cutting and breakage (%)',10],['B','Mortar bed thickness (in)',1],['S','Mortar mix',4,SANDS]],
+ r:v=>{const n=ce(v.A*(1+v.X/100)/(Math.max(v.TL*v.TW,1)/144)),c=v.A*v.B/12*DRYM*1.1/(1+v.S);return{rows:[['Tiles to buy',n,'nos'],['Cement for the bed',c/BAG,'bags of 50 kg'],['Sand for the bed',c*v.S,'cft']],add:{cement:c/BAG,sand:c*v.S}}}},
+paint:{n:'Paint',note:'Coverage depends on the paint, so check the tin and change the coverage. ',f:[['A','Wall and ceiling area (sq ft)',500],['O','Doors and windows (sq ft)',0],['C','Coats of paint',2],['K','Coverage (sq ft per litre per coat)',100]],
+ r:v=>{const a=Math.max(0,v.A-v.O),k=Math.max(v.K,1),p=a*v.C/k;return{rows:[['Area to paint',a,'sq ft'],['Paint',p,'litres'],['4-litre buckets',ce(p/4),'nos'],['Primer (1 coat)',a/k,'litres']]}}},
+steel:{n:'Steel bars',note:'Weight per foot is bar number squared times 0.04174 lb. ',f:[['N','Number of bars',10],['Z','Length of each bar (ft)',40],['D','Bar size',4,[[3,'#3 (3/8 in)'],[4,'#4 (1/2 in)'],[5,'#5 (5/8 in)'],[6,'#6 (3/4 in)'],[7,'#7 (7/8 in)'],[8,'#8 (1 in)']]],['X','Extra for laps and cutting (%)',5]],
+ r:v=>{const len=v.N*v.Z*(1+v.X/100),kg=len*v.D*v.D*0.04174*0.45359;return{rows:[['Total length',len,'ft'],['Weight',kg,'kg'],['Weight',kg/1000,'tonnes'],['40 ft bars to buy',ce(len/40),'nos']],add:{steel:kg}}}},
+earth:{n:'Digging',note:'Dug soil takes more room than it did in the ground, so the swell is added. ',f:[['L','Length (ft)',20],['W','Width (ft)',15],['D','Depth (ft)',3],['K','Soil swell when dug (%)',25],['T','Truck or trolley size (cft)',100]],
+ r:v=>{const a=v.L*v.W*v.D,l=a*(1+v.K/100);return{rows:[['Soil to dig',a,'cft'],['Soil to dig',a*0.0283168,'m³'],['Loose soil to carry',l,'cft'],['Trips',ce(l/Math.max(v.T,1)),'trips']]}}},
+conv:{n:'Convert units',note:'1 marla is taken as 272.25 sq ft and 1 kanal as 20 marla. Some areas use a different marla. ',f:[['V','Value',1],['U','Unit',0,UN.map((u,i)=>[i,u[0]])]],
+ r:v=>{const u=UN[v.U]||UN[0],b=v.V*u[1];return{rows:UN.filter(x=>x[2]===u[2]).map(x=>[x[0],b/x[1],''])}}}};
+let calcK='wall',calcV={},calcR=null;
+function vCalc(){const c=CALC[calcK];
+ return `<div class="cs">${Object.entries(CALC).map(([k,o])=>`<button class="${k===calcK?'on':''}" onclick="calcK='${k}';render()">${o.n}</button>`).join('')}</div>
+<div class="card"><h3>${c.n}</h3>${c.f.map(([id,l,d,o])=>{const cur=calcV[calcK+id]??d;return `<label>${l}${o?`<select id="c_${id}" onchange="calcRun()">${o.map(([v,t])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${t}</option>`).join('')}</select>`:`<input id="c_${id}" type="number" inputmode="decimal" value="${cur}" oninput="calcRun()">`}</label>`}).join('')}</div>
+<div class="card" id="cr"></div>${estCard()}`}
+function calcRun(){const c=CALC[calcK],v={};c.f.forEach(([id])=>{const e=$('#c_'+id);calcV[calcK+id]=e.value;v[id]=parseFloat(e.value)||0});calcR=c.r(v);
+ $('#cr').innerHTML=`<h3>Result</h3>${calcR.rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${nf(r[1])} ${r[2]}</b></div>`).join('')}${calcR.add?'<div class="acts"><button class="btn" onclick="addEst()">Add to building list</button></div>':''}<p class="mut" style="font-size:13px">${c.note||''}Quantities are estimates. Brick size, mix, waste and site conditions change them. Buy a little extra, and ask the engineer about anything structural.</p>`}
+function addEst(){if(!calcR||!calcR.add)return;const a=calcR.add;S.est.push({id:uid(),n:CALC[calcK].n,cement:a.cement||0,sand:a.sand||0,agg:a.agg||0,bricks:a.bricks||0,steel:a.steel||0});save();render();toast('Added to the building list')}
+const estTot=()=>S.est.reduce((t,x)=>({cement:t.cement+x.cement,sand:t.sand+x.sand,agg:t.agg+x.agg,bricks:t.bricks+x.bricks,steel:t.steel+x.steel}),{cement:0,sand:0,agg:0,bricks:0,steel:0});
+const estLine=x=>nf(x.cement)+' bags, '+nf(x.sand)+' cft sand'+(x.agg?', '+nf(x.agg)+' cft crush':'')+(x.bricks?', '+Math.round(x.bricks)+' bricks':'')+(x.steel?', '+nf(x.steel)+' kg steel':'');
+function estCard(){if(!S.est.length)return '<p class="mut">Add each part of the building (walls, slab, plaster) to the building list to see the total materials.</p>';const t=estTot();
+ return `<div class="card"><h3>Building list</h3>${S.est.map(x=>`<div class="row"><span>${esc(x.n)}<br><small>${estLine(x)}</small></span><button class="lnk red" onclick="delEst('${x.id}')">Remove</button></div>`).join('')}<h3 style="margin-top:12px">Total</h3><div class="chips"><span class="chip">${nf(t.cement)} cement bags</span><span class="chip">${nf(t.sand)} cft sand</span><span class="chip">${nf(t.agg)} cft crush</span><span class="chip">${Math.round(t.bricks)} bricks</span><span class="chip">${nf(t.steel)} kg steel</span></div><div class="acts"><button class="btn2" onclick="shareEst()">Share list</button><button class="lnk red" onclick="ask('Clear the building list?','Clear',()=>{S.est=[];save();render()})">Clear</button></div></div>`}
+function delEst(id){S.est=S.est.filter(x=>x.id!==id);save();render()}
+function shareEst(){const t=estTot(),x='Site Book building list\n'+S.est.map(e=>'- '+e.n+': '+estLine(e)).join('\n')+'\nTotal: '+nf(t.cement)+' cement bags, '+nf(t.sand)+' cft sand, '+nf(t.agg)+' cft crush, '+Math.round(t.bricks)+' bricks, '+nf(t.steel)+' kg steel';
+ if(navigator.share)navigator.share({text:x}).catch(()=>{});else{try{navigator.clipboard.writeText(x);toast('Copied')}catch(e){toast('Could not share')}}}
+function vMore(){return `<div class="card"><h3>Send or print</h3><p class="mut">Makes one Excel file with money received, expenses, payments, payroll, daily and weekly records. Send it on WhatsApp or print it.</p><div class="acts"><button class="btn" onclick="exportXlsx()">Export to Excel</button><button class="btn2" onclick="go('pay')">All workers</button></div></div>
+<div class="card"><h3>Hours in a normal day</h3><p class="mut">A full day counts as this many hours. Hours worked are paid in proportion to it.</p><input type="number" inputmode="decimal" value="${std()}" onchange="S.std=Math.max(1,Math.min(24,parseFloat(this.value)||8));save();toast('Saved')"></div>
+<div class="card"><h3>Backup</h3><p class="mut">${storeOK?'Your records are saved on this phone.':'Records are NOT being saved here.'} The app also keeps the last 7 days of automatic backups. The backup is a normal text file, not Excel. Save one now and then, in case the phone’s browser data is cleared.</p><label class="ck" style="margin-top:10px"><input type="checkbox" ${S.autoBak===false?'':'checked'} onchange="S.autoBak=this.checked;save()">Save a backup file to Downloads automatically (on the first tap each day)</label><div class="acts"><button class="btn" onclick="backup()">Save backup file</button><button class="btn2" onclick="copyBackup()">Copy backup text</button><button class="btn2" onclick="$('#rf').click()">Restore from file</button><button class="btn2" onclick="pasteRestore()">Restore from text</button><button class="btn2" onclick="bakSheet()">Automatic backups</button></div><input type="file" id="rf" hidden onchange="restore(this)"></div>
+<div class="card"><h3>Works without internet</h3><p class="mut">${navigator.serviceWorker&&navigator.serviceWorker.controller?'Ready: this app opens without internet.':'Not ready yet. Open the app link once with internet, close it, then open it again.'} Your records are always kept on this phone.</p></div>
+<div class="card"><h3>Safety and help</h3><div class="acts"><button class="btn2" onclick="pinForm()">${S.pin?'Change or remove PIN':'Set a PIN lock'}</button><button class="btn2" onclick="go('hist')">Trash and history</button><button class="btn2" onclick="check()">Check this phone</button><button class="btn2" onclick="guide()">How to use</button><button class="btn2" onclick="ti=0;tour()">Quick tour</button></div></div>
+<div class="card"><h3>Erase everything</h3><p class="mut">Deletes all records from this phone.</p><div class="acts"><button class="btn danger" onclick="ask('Erase all records? This cannot be undone.','Erase all',()=>{S=blank();save();go('home');toast('All records erased')})">Erase all</button></div></div>`}
+
+/* ---- help ---- */
+const T={home:'Site Book',funds:'Money received',exps:'Expenses',att:'Attendance',wk:'Worker details',pay:'All workers',del:'Deleted workers',hist:'Trash and history',calc:'Estimate materials',more:'Export and backup'};
+const H={home:'Shows your balance (money received minus expenses and worker payments), today’s attendance and the latest entries. Use the buttons to add money or an expense quickly.',
+funds:'Tap <b>Add money</b> each time the builder sends money. Give it a name (like Food) and the amount. <b>Divide per head</b> splits an amount equally between the workers you tick. Each worker’s share is saved as a payment to them. <b>Undo</b> removes that split.',
+exps:'Add each expense with a name, amount and type (you can type a new type any time). Pick a type at the top to see that record on its own and <b>Download this record</b> as its own Excel file. <b>Workers’ pay</b> shows everything paid to workers, in total and in detail.',
+att:'Pick the date. <b>Add worker</b>: enter the pay for a normal day and the pay per overtime hour. For each worker tap <b>Full day</b> or <b>Absent</b>. Then change <b>Hours worked</b> if they worked less, and type <b>Overtime hours</b> if they worked extra. The pay for the day updates by itself. Tap <b>Details</b> to see that worker’s full record. Tap <b>Pay</b> to pay one worker. Tap <b>Pay all workers</b> to pay everyone at once: type one normal day pay (it is counted for every worker you tick) and, if needed, a different overtime amount for each worker.',
+wk:'Pick a month to see this worker’s weekly and daily record and the month total. <b>Earned</b> = hours worked ÷ hours in a normal day × day pay, plus overtime hours × overtime pay. <b>Pay worker</b> saves money you gave the worker (advance or wages). The amount starts as what is still to pay. <b>Still to pay</b> = everything earned minus everything paid. Tap a day to correct it. Use Excel or Print to share it.',
+pay:'Shows every worker’s details for the month: days, overtime, earned, paid and still to pay. Tap a worker for the full record. <b>Download details</b> makes an Excel file with everyone’s details, daily and weekly records and payments. <b>Remove workers</b> moves workers to Deleted workers.',
+del:'Removed workers are kept here with everything about them. <b>Restore</b> puts a worker back. <b>Delete forever</b> erases the worker’s profile and attendance after saving a backup file; payments already made stay in the expense records.',
+hist:'<b>Trash</b> keeps expenses, money and payments you deleted. Tap <b>Restore</b> to bring one back. <b>History</b> lists recent changes with the time.',
+calc:'Pick what you are building and type the sizes. The answer updates at once. Tap <b>Add to building list</b> for each part (walls, slab, plaster and so on) and the list shows the total cement, sand, crush, bricks and steel for the whole building. These are estimates: brick size, mix and waste change them, so ask the engineer about anything structural.',
+more:'<b>Export to Excel</b> makes a file you can send or print. <b>Save backup file</b> keeps a copy of everything. <b>Restore</b> brings a backup back. <b>Hours in a normal day</b> is normally 8. Changing it only affects days you mark afterwards.'};
+function help(){openSheet(`<h2>${T[tab]}: how to use</h2><p>${H[tab]}</p><div class="acts"><button class="btn" onclick="closeSheet()">Got it</button></div>`)}
+function guide(){openSheet('<h2>How to use Site Book</h2>'+Object.keys(H).map(k=>`<h4>${T[k]}</h4><p>${H[k]}</p>`).join('')+'<h4>Where is my data?</h4><p>Only on this phone, inside the browser. It stays until you delete it. Do not clear the browser’s data. The ? button at the top of every page explains that page.</p><div class="acts"><button class="btn" onclick="closeSheet()">Close</button></div>')}
+
+/* ---- files: backup, restore, Excel (built in, no internet needed) ---- */
+async function saveFile(name,blob){
+ try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast('Shared');return'shared'}}catch(e){if(e&&e.name==='AbortError')return'cancel'}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);toast('Saved to your Downloads');return'download'}catch(e){toast('Could not save the file');return'fail'}}
+async function backup(){const n='SiteBook-backup-'+today()+'.txt',r=await saveFile(n,new Blob([JSON.stringify(S)],{type:'text/plain'}));
+ if(r==='shared'||r==='download'){S.lastShare=today();save()}
+ if(r!=='shared')openSheet(`<h2>${r==='download'?'Backup file requested':r==='cancel'?'Backup not saved':'Backup file could not be made'}</h2><p>${r==='download'?'Look for <b>'+n+'</b> in your Downloads folder. ':''}If you cannot find it, tap <b>Copy backup text</b> and paste it into a WhatsApp chat with yourself or into Notes. That also works as a backup.</p><div class="acts"><button class="btn" onclick="copyBackup()">Copy backup text</button><button class="btn2" onclick="closeSheet()">Close</button></div>`)}
+function copyBackup(){openSheet(`<h2>Backup text</h2><p class="mut">Tap Copy, then paste it somewhere safe, such as a WhatsApp chat with yourself.</p><textarea id="bt" readonly rows="6" style="width:100%;font:12px monospace;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px">${esc(JSON.stringify(S))}</textarea><div class="acts"><button class="btn" id="cb">Copy</button><button class="btn2" onclick="closeSheet()">Close</button></div>`);
+ $('#cb').onclick=async()=>{const e=$('#bt');try{await navigator.clipboard.writeText(e.value);toast('Copied')}catch(x){e.select();try{document.execCommand('copy');toast('Copied')}catch(y){toast('Press and hold the text, then tap Copy')}}}}
+function readBackup(t){try{const i=t.indexOf('{'),j=t.lastIndexOf('}'),o=JSON.parse(t.slice(i,j+1));return Array.isArray(o.funds)&&Array.isArray(o.workers)&&Array.isArray(o.exps)?o:null}catch(e){return null}}
+function useBackupObj(o){ask('Replace the current records with this backup? It has '+o.workers.length+' workers, '+o.funds.length+' money entries and '+o.exps.length+' expenses.','Restore',()=>{S=Object.assign(blank(),o);save();go('home');toast('Backup restored')})}
+function restore(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const o=readBackup(String(r.result));o?useBackupObj(o):toast('That file is not a Site Book backup')};r.onerror=()=>toast('Could not read the file');r.readAsText(f);inp.value=''}
+function pasteRestore(){openSheet(`<h2>Restore from backup text</h2><textarea id="pt" rows="6" placeholder="Paste the backup text here" style="width:100%;font:12px monospace;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px"></textarea><div class="acts"><button class="btn" onclick="const o=readBackup($('#pt').value);o?useBackupObj(o):toast('That is not Site Book backup text')">Restore</button><button class="btn2" onclick="closeSheet()">Cancel</button></div>`)}
+let BK=[];
+async function bakSheet(){BK=[];for(const i of[0,1,2,3,4,5,6,'del']){try{const o=JSON.parse(await idbGet('bak-'+i)||'null');if(o){o.k=i;BK.push(o)}}catch(e){}}BK.sort((a,b)=>b.d.localeCompare(a.d));
+ openSheet('<h2>Automatic backups</h2>'+(BK.length?BK.map((o,i)=>`<div class="row"><span>${fd(o.d)}${o.k==='del'?' (before deleting workers)':''}</span><button class="lnk" onclick="useBak(${i})">Restore</button></div>`).join(''):'<p class="mut">None yet. One is saved each day you open the app.</p>')+'<div class="acts"><button class="btn2" onclick="closeSheet()">Close</button></div>')}
+function useBak(i){ask('Replace current records with the backup from '+fd(BK[i].d)+'?','Restore',()=>{S=Object.assign(blank(),JSON.parse(BK[i].j));save();go('home');toast('Backup restored')})}
+
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t.push(c>>>0)}return t})();
+const crc=b=>{let r=-1;for(let i=0;i<b.length;i++)r=CT[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0};
+function zip(files){const E=new TextEncoder(),L=[],C=[];let o=0;
+ for(const[n,s]of files){const nb=E.encode(n),d=E.encode(s),cc=crc(d),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);L.push(h.buffer,nb,d);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,cc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,o,true);C.push(c.buffer,nb);o+=30+nb.length+d.length}
+ const cs=C.reduce((t,x)=>t+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,o,true);
+ return new Blob([...L,...C,e.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'');
+const sn=s=>String(s).replace(/[\[\]:*?\/\\]/g,' ').slice(0,31)||'Sheet';
+const col=n=>{let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+const sheetXml=(rows,w)=>'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')+'</cols><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((c,j)=>{const a=`<c r="${col(j)}${i+1}"${i===0?' s="1"':''}`;return c===''||c==null?'':typeof c==='number'?(isFinite(c)?`${a}><v>${c}</v></c>`:''):`${a} t="inlineStr"><is><t>${xe(c)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>';
+function xlsx(sh){const N='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/relationships',H='<?xml version="1.0" encoding="UTF-8"?>';
+ return zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+ ['_rels/.rels',H+`<Relationships xmlns="${P}"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',H+`<workbook xmlns="${N}" xmlns:r="${R}"><sheets>`+sh.map((s,i)=>`<sheet name="${xe(sn(s[0]))}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${P}">`+sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId99" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',H+`<styleSheet xmlns="${N}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+ ...sh.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1],s[2])])])}
+function exportXlsx(id){
+ try{const T=tot(),nm=w=>w.name+(w.gone?' (removed)':''),ws=id?S.workers.filter(w=>w.id===id):S.workers,m=id?mo:null;
+ const dl=[['Date','Worker','Hours','Overtime hours','Day pay (Rs)','Overtime pay per hour (Rs)','Normal pay (Rs)','Overtime pay (Rs)','Total (Rs)']],wl=[['Week starting','Week ending','Worker','Hours','Overtime hours','Normal pay (Rs)','Overtime pay (Rs)','Total (Rs)']];
+ ws.forEach(w=>{recs(w.id,m).forEach(x=>{const r=S.att[x.d][w.id];dl.push([x.d,nm(w),x.h,x.o,r.r,r.t,r2(x.n),r2(x.v),r2(x.t)])});wkOf(recs(w.id,m)).forEach(k=>wl.push([k.k,k.e,nm(w),k.h,k.o,r2(k.n),r2(k.v),r2(k.t)]))});
+ const dw=[12,22,8,14,14,22,16,16,12],ww=[14,14,22,8,14,16,16,12];let sh,fn;
+ if(id){fn=ws[0].name.replace(/[^A-Za-z0-9]+/g,'_')+'-'+mo;sh=[['Daily',dl,dw],['Weekly',wl,ww]]}
+ else{fn='All-records-'+today();const pr=[['Worker','Days worked','Hours','Overtime hours','Normal pay (Rs)','Overtime pay (Rs)','Earned this month (Rs)','Paid this month (Rs)','Still to pay, all months (Rs)']];
+  S.workers.forEach(w=>{const g=agg(recs(w.id,mo)),ps=S.pays.filter(p=>p.wid===w.id);if(!w.gone||g.h||g.o)pr.push([nm(w),r2(g.dy),r2(g.h),r2(g.o),r2(g.n),r2(g.v),r2(g.t),sum(ps.filter(p=>p.date.startsWith(mo))),r2(agg(recs(w.id)).t-sum(ps))])});
+  sh=[['Summary',[['Site Book summary',''],['Exported on',today()],['Total received (Rs)',T.r],['Total expenses (Rs)',T.e],['Paid to workers (Rs)',T.p],['Balance in hand (Rs)',T.b]],[26,16]],
+  ['Money received',[['Date','Name','Amount (Rs)','Note'],...[...S.funds].sort((a,b)=>a.date.localeCompare(b.date)).map(f=>[f.date,f.name,f.amt,f.note||'']),['','Total',T.r,'']],[12,28,14,30]],
+  ['Expenses',[['Date','Item','Type','Amount (Rs)'],...[...S.exps].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[x.date,x.name,x.cat,x.amt]),['','','Total',T.e]],[12,28,12,14]],
+  ['Worker payments',[['Date','Worker','Details','Amount (Rs)'],...[...S.pays].sort((a,b)=>a.date.localeCompare(b.date)).map(p=>{return[p.date,wname(p),p.note||(S.funds.find(f=>f.id===p.fundId)||{}).name||'Payment',p.amt]}),['','','Total',T.p]],[12,24,28,14]],
+  ['Payroll '+mo,pr,[24,12,10,14,16,16,20,20,26]],['Daily records',dl,dw],['Weekly records',wl,ww]]}
+ saveFile('SiteBook-'+fn+'.xlsx',xlsx(sh))}catch(e){toast('Could not make the Excel file')}}
+
+/* ---- start ---- */
+$('#nav').innerHTML=[['home','🏠','Home'],['funds','💰','Money'],['exps','🧾','Expenses'],['att','✅','Attendance'],['calc','🧱','Estimate'],['more','⚙️','More']].map(([k,i,l])=>`<button data-t="${k}" onclick="go('${k}')"><i>${i}</i>${l}</button>`).join('');
+$('#dt').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function render(){const v={home:vHome,funds:vFunds,exps:vExps,att:vAtt,wk:vWk,pay:vPay,del:vDel,hist:vHist,calc:vCalc,more:vMore};
+ const h=v[tab]();$('#main').innerHTML=(storeOK?'':'<div class="warn">Records are NOT being saved in this browser, so they will be lost. Open this file in Chrome, or use the hosted link.</div>')+h;
+ if(tab==='calc')calcRun();$('#ttl').textContent=T[tab];const nt={wk:'att',pay:'att',del:'att',hist:'more'}[tab]||tab;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===nt))}
+addEventListener('error',()=>toast('Something went wrong. Your saved records are safe.'));
+(async()=>{await load();let i=false,l=false;try{await idbSet('probe','1');i=true}catch(e){}try{localStorage.setItem('probe','1');l=true}catch(e){}storeOK=i||l;
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ if(i){try{const k='bak-'+new Date().getDay(),o=JSON.parse(await idbGet(k)||'null');if(!o||o.d!==today())await idbSet(k,JSON.stringify({d:today(),j:JSON.stringify(S)}))}catch(e){}}
+ render();lockUI();try{if(!localStorage.getItem('sb-tour')&&!S.pin){ti=0;tour()}}catch(e){}if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.addEventListener('controllerchange',()=>toast('Ready to work offline'))).catch(()=>{})})();
+</script></body></html>
